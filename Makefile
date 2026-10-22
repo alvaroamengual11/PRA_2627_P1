@@ -17,6 +17,9 @@ bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
 Point2D.o: Point2D.cpp Point2D.h
 	g++ $(CXXFLAGS) -c Point2D.cpp
 
+Shape.o: Shape.cpp Shape.h Point2D.h
+	g++ $(CXXFLAGS) -c Shape.cpp
+
 test: all
 	./bin/testListArray
 	./bin/testNode
