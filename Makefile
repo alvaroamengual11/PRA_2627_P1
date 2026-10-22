@@ -20,6 +20,9 @@ Point2D.o: Point2D.cpp Point2D.h
 Shape.o: Shape.cpp Shape.h Point2D.h
 	g++ $(CXXFLAGS) -c Shape.cpp
 
+Circle.o: Circle.cpp Circle.h Shape.h Point2D.h
+	g++ $(CXXFLAGS) -c Circle.cpp
+
 test: all
 	./bin/testListArray
 	./bin/testNode
