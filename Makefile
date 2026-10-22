@@ -14,6 +14,9 @@ bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
 	mkdir -p bin
 	g++ $(CXXFLAGS) testListLinked.cpp -o bin/testListLinked
 
+Point2D.o: Point2D.cpp Point2D.h
+	g++ $(CXXFLAGS) -c Point2D.cpp
+
 test: all
 	./bin/testListArray
 	./bin/testNode
