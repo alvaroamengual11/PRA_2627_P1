@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++11 -Wall -Wextra -pedantic
 
-all: bin/testListArray bin/testNode
+all: bin/testListArray bin/testNode bin/testListLinked
 
 bin/testListArray: testListArray.cpp ListArray.h List.h
 	mkdir -p bin
@@ -10,9 +10,14 @@ bin/testNode: testNode.cpp Node.h
 	mkdir -p bin
 	g++ $(CXXFLAGS) testNode.cpp -o bin/testNode
 
+bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
+	mkdir -p bin
+	g++ $(CXXFLAGS) testListLinked.cpp -o bin/testListLinked
+
 test: all
 	./bin/testListArray
 	./bin/testNode
+	./bin/testListLinked
 
 clean:
 	rm -f *.o *.gch *.pch
