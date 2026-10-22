@@ -26,6 +26,9 @@ Circle.o: Circle.cpp Circle.h Shape.h Point2D.h
 Rectangle.o: Rectangle.cpp Rectangle.h Shape.h Point2D.h
 	g++ $(CXXFLAGS) -c Rectangle.cpp
 
+Square.o: Square.cpp Square.h Rectangle.h Shape.h Point2D.h
+	g++ $(CXXFLAGS) -c Square.cpp
+
 test: all
 	./bin/testListArray
 	./bin/testNode
