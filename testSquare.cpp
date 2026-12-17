@@ -3,6 +3,7 @@
 #include "Point2D.h"
 
 int main(){
+    // Compara el cuadrado por defecto con otro de lado mayor.
     Square r1;
     Point2D vertices[4];
     vertices[0] = Point2D(-2,2);
@@ -19,6 +20,7 @@ int main(){
     std::cout << "r2.area() => " << r2.area() << "; r2.perimeter() => " << r2.perimeter() <<  std::endl;
     std::cout << std::endl;
 
+    // Comprueba que se rechazan los vertices que no forman un cuadrado.
     vertices[1] = Point2D(1,0);
     try{
         r2.set_vertices(vertices);

@@ -3,6 +3,7 @@
 #include "Point2D.h"
 
 int main(){
+    // Prepara cuatro vertices validos para construir un rectangulo.
     Point2D vertices[4];
 
     vertices[0] = Point2D(-1,0.5);
@@ -22,6 +23,7 @@ int main(){
     vertices[2] = Point2D(1,-1);
     vertices[3] = Point2D(-1,-1);
 
+    // Comprueba que cada rectangulo conserva su propia copia de vertices.
     Rectangle r2("green", vertices);
 
     std::cout << "r1 = " << r1 << std::endl;
@@ -34,10 +36,12 @@ int main(){
     std::cout << "r1.get_vertex(3) => " << r1.get_vertex(3) << "; r1[3] => " << r1[3] <<  std::endl;
     std::cout << std::endl;
 
+    // Prueba el desplazamiento de todos los vertices.
     r2.translate(10,10);
     std::cout << "r2.translate(10,10) =>" << std::endl << "    r2 = " << r2 << std::endl;
     std::cout << std::endl;
 
+    // Deforma el rectangulo para comprobar que se rechaza la modificacion.
     vertices[1] = Point2D(1,0);
     try{
         r2.set_vertices(vertices);
@@ -46,6 +50,7 @@ int main(){
     }
     std::cout << std::endl;
 
+    // Prueba la copia: mover r3 no debe cambiar r1.
     Rectangle r3 = r1;
     std::cout << "Rectangle r3 = r1; Aleshores..." << std::endl;
     std::cout << "r1 = " << r1 << std::endl;
